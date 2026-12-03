@@ -2,7 +2,7 @@
 <html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026-12-03">
+<meta name="application-version" content="2026-12-03.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JL NOVUS STUDIO — Marketing, Branding y Desarrollo Web</title>
 <meta name="description" content="Transformamos ideas en soluciones digitales que fortalecen tu marca e impulsan tu negocio.">
@@ -452,7 +452,7 @@ label.pill{display:inline-block;margin:0;font-size:inherit;font-weight:inherit;l
   footer{margin-top:90px}
 }
 </style>
-<link rel="stylesheet" href="novus-20261203.css">
+<link rel="stylesheet" href="novus-20261203.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -476,9 +476,7 @@ label.pill{display:inline-block;margin:0;font-size:inherit;font-weight:inherit;l
 <main id="contenido">
 <section class="hero dz" id="inicio"><div class="hero-scene">
   <div class="hero-video" aria-hidden="true">
-    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/novus-hero-poster.jpg">
-      <source src="novus-hero-web.mp4" type="video/mp4">
-    </video>
+    <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="none" poster="assets/novus-hero-poster.jpg" data-mobile="assets/novus-hero-mobile-v2.mp4" data-desktop="assets/novus-hero-desktop-v2.mp4"></video>
   </div>
   <div class="wrap">
     <div class="grid">
@@ -491,7 +489,7 @@ label.pill{display:inline-block;margin:0;font-size:inherit;font-weight:inherit;l
           <a class="portfolio-link" href="#proyectos">Explora nuestro trabajo</a>
         </div>
         <div class="hero-expertise"><span>Marketing digital</span><span>Branding</span><span>Desarrollo web</span></div>
-        <a class="scroll-hint" href="#servicios">Desliza para descubrir <span aria-hidden="true">⌄</span></a>
+        <a class="scroll-hint" href="#servicios">Desliza para descubrir <span aria-hidden="true">⌄</span></a><button class="media-retry" id="mediaRetry" type="button" hidden><span aria-hidden="true">▷</span> <span class="media-retry-label">Reproducir animación</span></button>
       </div>
     </div>
   </div>
@@ -589,6 +587,7 @@ label.pill{display:inline-block;margin:0;font-size:inherit;font-weight:inherit;l
       <div class="eyebrow">Nosotros</div>
       <h2>Una mirada de negocio.<br>Atención al detalle.</h2>
       <p class="txt">En NOVUS STUDIO unimos marketing, diseño y desarrollo web con una forma de trabajar cercana. Primero entendemos tu negocio; después definimos cómo presentarlo con claridad, coherencia y atención al detalle.</p>
+      <figure class="faith-note"><blockquote>“Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres”.</blockquote><figcaption>Colosenses 3:23 <span>· Reina-Valera 1960</span></figcaption></figure>
       <div class="values">
         <div><div><h4>Estrategia primero</h4><span>Cada decisión de diseño responde a un objetivo de negocio.</span></div></div>
         <div><div><h4>Diseño con intención</h4><span>Limpio, elegante y coherente en todos tus canales.</span></div></div>
@@ -749,25 +748,10 @@ document.getElementById('toggle').onclick=()=>{
   try{localStorage.setItem('novus-theme',root.dataset.theme)}catch(e){}
 };
 
-// sticky header + active link
-const header=document.getElementById('top');
-const links=[...document.querySelectorAll('.menu a')];
-const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-function onScroll(){
-  header.classList.toggle('scrolled', scrollY>20);
-  const heroBottom=document.getElementById('inicio').getBoundingClientRect().bottom;
-  header.classList.toggle('dz', heroBottom>80);
-  let cur=0; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<200) cur=i; });
-  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
-}
-addEventListener('scroll',onScroll,{passive:true}); onScroll();
+// Navegación y movimiento: novus-20261203.js
 
 // reveal
 // Las entradas y la preferencia de movimiento se gestionan en novus-20261203.js.
-
-// hero video: respect reduced motion
-const hv=document.getElementById('heroVideo');
-if(hv && matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); }
 
 // contact data
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -817,6 +801,6 @@ document.getElementById('form').addEventListener('submit',e=>{
   else { ok.textContent='Formulario de prueba: falta configurar el WhatsApp o el email en el código.'; }
 });
 </script>
-<script src="novus-20261203.js" defer></script>
+<script src="novus-20261203.js?v=2" defer></script>
 </body>
 </html>
