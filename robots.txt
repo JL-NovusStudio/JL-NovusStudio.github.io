@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jl-novusstudio.github.io/sitemap.xml
+Sitemap: https://jlnovusstudio.com/sitemap.xml
